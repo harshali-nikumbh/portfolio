@@ -255,3 +255,60 @@ if(!reduced && finePointer){
   document.addEventListener('visibilitychange',()=>{if(document.hidden){hideSparkleCursor();particles=[];if(frameId)cancelAnimationFrame(frameId);frameId=0;lastFrame=0;clearTrail()}});
  }
 }
+
+
+// Fix sparkle cursor inside project details modal
+(() => {
+  const modal = document.querySelector('#projectDialog');
+  const trail = document.querySelector('.cursor-sparkles');
+  const dot = document.querySelector('.sparkle-cursor-dot');
+
+  if (!modal || !trail || !dot) return;
+
+  const layer = document.createElement('div');
+  layer.setAttribute('popover', 'manual');
+
+  Object.assign(layer.style, {
+    position: 'fixed',
+    inset: '0',
+    margin: '0',
+    padding: '0',
+    width: '100vw',
+    height: '100vh',
+    maxWidth: 'none',
+    maxHeight: 'none',
+    border: '0',
+    background: 'transparent',
+    overflow: 'visible',
+    pointerEvents: 'none'
+  });
+
+  modal.append(layer);
+
+  function restoreCursor() {
+    if (layer.matches(':popover-open')) {
+      layer.hidePopover();
+    }
+
+    document.body.append(trail, dot);
+  }
+
+  function updateCursor() {
+    if (modal.open) {
+      layer.append(trail, dot);
+
+      if (!layer.matches(':popover-open')) {
+        layer.showPopover();
+      }
+    } else {
+      restoreCursor();
+    }
+  }
+
+  new MutationObserver(updateCursor).observe(modal, {
+    attributes: true,
+    attributeFilter: ['open']
+  });
+
+  modal.addEventListener('close', restoreCursor);
+})();
