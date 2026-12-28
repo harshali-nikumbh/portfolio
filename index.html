@@ -1,13 +1,103 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
-</html>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17151e">
+<meta name="description" content="Harshali Nikumbh — full-stack developer, AI explorer and creative builder. Explore my work, skills and journey.">
+<title>Harshali Nikumbh — Beyond the Code</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="cursor-aura" id="cursorAura" aria-hidden="true"></div>
+<div class="noise" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+<header class="header">
+  <a class="logo" href="#home" aria-label="Harshali Nikumbh home"><span class="logo-mark">hn<span>.</span></span><span class="logo-name">HARSHALI<br>NIKUMBH</span></a>
+  <nav id="nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#about">About</a><a href="#stack">Skills</a><a href="#journey">Journey</a><a href="#credentials">Credentials</a></nav>
+  <a class="nav-cta magnetic" href="#contact">Let's talk <span class="dot"></span></a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+</header>
+<main>
+<section class="hero section-shell" id="home">
+  <div class="hero-copy">
+    <div class="kicker intro-reveal"><span class="live-dot"></span> OPEN TO OPPORTUNITIES <span class="line"></span> PUNE, INDIA</div>
+    <div class="hero-greeting intro-reveal">Hello, I’m</div><h1 class="intro-reveal"><span class="name-text">Harshali</span><span class="surname">Nikumbh<span class="period">.</span></span></h1>
+    <div class="hero-role intro-reveal"><span id="role">Full-stack developer.</span></div>
+    <p class="hero-description intro-reveal">I’m an engineering student and software developer interested in the intersection of design, intelligent systems and technology that makes a difference.</p>
+    <div class="hero-actions intro-reveal"><a class="btn primary magnetic" href="#work">Explore my work</a><a class="btn outlined magnetic" href="assets/Harshali_Nikumbh_Resume.pdf" download>Résumé</a></div>
+    <div class="hero-social intro-reveal"><a href="https://github.com/harshali-nikumbh" target="_blank" rel="noopener">GitHub</a><a href="https://linkedin.com/in/harshali-nikumbh" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:harshalinikumbh30@gmail.com">Email</a></div>
+  </div>
+  <div class="hero-art intro-reveal" id="heroArt">
+    <div class="portrait-halo" aria-hidden="true"></div>
+    <div class="orb-glow"></div><div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+    <div class="portrait-card depth-card" data-motion="portrait">
+      <div class="photo"><img src="assets/portrait.webp" alt="Harshali Nikumbh in a black blazer outdoors on campus"><div class="photo-shade"></div></div>
+      <div class="photo-caption"><div><span class="photo-name">Harshali Nikumbh</span><span class="photo-sub">SOFTWARE · AI · ENGINEERING</span></div><div class="portrait-indicator" aria-hidden="true"></div></div>
+      <span class="photo-corner top-left"></span><span class="photo-corner top-right"></span><span class="photo-corner bottom-left"></span><span class="photo-corner bottom-right"></span>
+    </div>
+    <div class="spark sparkle-1" aria-hidden="true">✧</div><div class="spark sparkle-2" aria-hidden="true">✦</div>
+  </div>
+  <a class="scroll-cue" href="#work"><span class="scroll-wheel"></span>SCROLL TO EXPLORE</a>
+</section>
+<div class="marquee" aria-label="Areas of interest"><div class="marquee-track"><span>FULL-STACK</span><b>✳</b><span>AI &amp; ML</span><b>✳</b><span>CREATIVE DEVELOPMENT</span><b>✳</b><span>EMBEDDED SYSTEMS</span><b>✳</b><span>SOFTWARE ENGINEERING</span><b>✳</b><span>FULL-STACK</span><b>✳</b><span>AI &amp; ML</span><b>✳</b><span>CREATIVE DEVELOPMENT</span><b>✳</b><span>EMBEDDED SYSTEMS</span><b>✳</b><span>SOFTWARE ENGINEERING</span><b>✳</b></div></div>
+<section id="work" class="section-shell section work">
+  <div class="section-head reveal"><div><p class="eyebrow"><span></span> PROJECTS</p><h2>Selected <em>work.</em></h2></div><p>Explore selected projects, from full-stack applications and AI tools to embedded systems.</p></div>
+  <div class="filters reveal" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All work</button><button class="filter" data-filter="fullstack" aria-pressed="false">Full-stack</button><button class="filter" data-filter="ai" aria-pressed="false">AI / ML</button><button class="filter" data-filter="creative" aria-pressed="false">Creative</button><button class="filter" data-filter="embedded" aria-pressed="false">Embedded</button></div>
+  <div id="projectGrid" class="project-grid"></div>
+  <div class="work-bottom reveal"><span>More experiments, commits and ideas in progress.</span><a class="text-link" href="https://github.com/harshali-nikumbh" target="_blank" rel="noopener">See my GitHub</a></div>
+</section>
+<section id="about" class="section-shell section about">
+  <div class="section-head reveal"><div><p class="eyebrow"><span></span> ABOUT ME</p><h2>More than <em>code.</em></h2></div></div>
+  <div class="about-grid">
+    <div class="about-ambient" aria-hidden="true"></div>
+    <div class="bio-panel depth-card reveal" data-motion="light">
+      <h3>Engineering meets <span>curiosity.</span></h3>
+      <p>I'm a B.Tech Electronics &amp; Telecommunication Engineering student at PCCOE, Pune. I love working where software, AI and hardware meet — from responsive web experiences to multi-agent systems and sensor-driven applications.</p>
+      <p>I believe the best work happens when technology meets empathy and creativity. I’m drawn to problem-solving, thoughtful interfaces and bringing ideas to life.</p>
+      <div class="bio-pills"><span>📍 Pune, India</span><span>🎓 PCCOE · E&amp;TC</span><span>Open to learning</span></div>
+    </div>
+    <div class="about-side">
+      <div class="metric-grid"><div class="metric depth-card reveal" data-motion="metric"><strong data-count="17">17</strong><span>Projects &amp; experiments</span><span class="metric-orbit" aria-hidden="true"></span></div><div class="metric depth-card reveal" data-motion="metric"><strong data-count="4">4</strong><span>Certifications</span><span class="metric-orbit" aria-hidden="true"></span></div></div>
+      <article class="writer-panel depth-card reveal" data-motion="illustration"><div class="writer-visual" aria-hidden="true"><i class="paper paper-back"></i><i class="paper paper-front"><b></b><b></b><b></b><b></b></i><i class="pen"></i></div><div class="writer-content"><h3>Writer &amp; <em>author.</em></h3><p>Creative writing and storytelling are another way I express ideas, explore perspectives and connect with people.</p></div></article>
+    </div>
+  </div>
+</section>
+<section id="stack" class="section-shell section skills-section">
+  <div class="section-head reveal"><div><p class="eyebrow"><span></span> MY DEVELOPER TOOLBOX</p><h2>Tools &amp; <em>technologies.</em></h2></div><p>Languages, frameworks and engineering tools I’ve used across projects, coursework and experiments.</p></div>
+  <div class="stack-grid" id="skillsGrid"></div>
+</section>
+<section id="journey" class="section-shell section journey">
+  <div class="section-head reveal"><div><p class="eyebrow"><span></span> THE STORY SO FAR</p><h2>My <em>journey.</em></h2></div><p>From classrooms to codebases.<br>Every experience adds another layer.</p></div>
+  <div class="journey-grid">
+    <div class="timeline">
+      <article class="timeline-item depth-card reveal" data-motion="timeline"><div class="time-dot"></div><div class="timeline-meta"><span>2023 — 2027</span><span class="timeline-tag">EDUCATION</span></div><h3>B.Tech · Electronics &amp; Telecommunication</h3><p class="company">Pimpri Chinchwad College of Engineering, Pune</p><p>Exploring software development alongside electronics, real-time systems and applied engineering. </p></article>
+      <article class="timeline-item depth-card reveal" data-motion="timeline"><div class="time-dot"></div><div class="timeline-meta"><span>May — June 2025</span><span class="timeline-tag">INTERNSHIP</span></div><h3>Java Programming Virtual Internship</h3><p class="company">CodSoft</p><p>Built foundational Java programs, practiced OOP, structured logic, debugging and problem-solving through hands-on tasks.</p></article>
+      <article class="timeline-item depth-card reveal" data-motion="timeline"><div class="time-dot"></div><div class="timeline-meta"><span>2025 — 2026</span><span class="timeline-tag">PROJECTS</span></div><h3>From concepts to full-stack builds</h3><p class="company">Independent &amp; academic development</p><p>Worked on HarWi, placement and interview platforms, dashboards, real-time applications and embedded monitoring. Learned by shipping, iterating and exploring new tools.</p></article>
+      <article class="timeline-item depth-card reveal" data-motion="timeline"><div class="time-dot"></div><div class="timeline-meta"><span>2026</span><span class="timeline-tag">EXPLORATION</span></div><h3>Hackathons, research &amp; creative coding</h3><p class="company">Building beyond the classroom</p><p>Advanced in innovation challenges, explored research in environmental monitoring, and created Rift Courier, a browser-based sci-fi arcade game.</p></article>
+      <article class="timeline-item depth-card reveal" data-motion="timeline"><div class="time-dot"></div><div class="timeline-meta"><span>Next chapter</span><span class="timeline-tag upcoming">WHAT'S NEXT</span></div><h3>Build something impactful</h3><p class="company">Open to internships &amp; entry-level opportunities</p><p>Excited to work on meaningful software, AI-enabled systems, and technical challenges with thoughtful teams.</p></article>
+    </div>
+  </div>
+</section>
+<section id="credentials" class="section-shell section credentials">
+  <div class="section-head reveal"><div><p class="eyebrow"><span></span> ALWAYS LEARNING</p><h2>Credentials<span class="period">.</span></h2></div><p>Professional and technical certifications.</p></div>
+  <div class="cert-grid">
+    <article class="cert-card depth-card reveal" data-motion="credential"><div class="cert-head"><div class="cert-mark ibm">IBM</div><span class="cert-date">DEC 2026</span></div><h3>Cloud Computing Fundamentals</h3><p>IBM SkillsBuild</p><a href="https://www.credly.com/badges/e86a9d77-856b-420c-bfa2-86c4fa66619f" target="_blank" rel="noopener">Verify credential</a></article>
+    <article class="cert-card depth-card reveal" data-motion="credential"><div class="cert-head"><div class="cert-mark cisco">CISCO</div><span class="cert-date">DEC 2026</span></div><h3>Python Essentials 1</h3><p>Cisco Networking Academy &amp; OpenEDG Python Institute</p><span class="cert-status"><span class="mini-dot"></span> Completed</span></article>
+    <article class="cert-card depth-card reveal" data-motion="credential"><div class="cert-head"><div class="cert-mark linux">LF<span>_</span></div><span class="cert-date">LFD123</span></div><h3>Open Source RT-Thread RTOS on RISC-V</h3><p>The Linux Foundation</p><span class="cert-status"><span class="mini-dot"></span> Completed</span></article>
+    <article class="cert-card depth-card reveal" data-motion="credential"><div class="cert-head"><div class="cert-mark infosys">INFY</div><span class="cert-date">DEC 2026</span></div><h3>Basics of Python</h3><p>Infosys Springboard</p><span class="cert-status"><span class="mini-dot"></span> Completed</span></article>
+  </div>
+</section>
+<section id="contact" class="section-shell section contact">
+  <div class="contact-panel depth-card reveal" data-motion="contact">
+    <div class="contact-glow"></div><div class="contact-ring ring1"></div><div class="contact-ring ring2"></div>
+    <div class="contact-content"><p class="eyebrow"><span></span> LET'S CONNECT</p><h2>Let’s create<br>something <em>meaningful.</em></h2><p>I'm open to internships, entry-level opportunities, collaborations and conversations about tech. If you're building something interesting, I'd love to hear from you.</p><a class="btn primary magnetic" href="mailto:harshalinikumbh30@gmail.com">Say hello <span>✦</span></a><div class="email-line"><span>harshalinikumbh30@gmail.com</span><button id="copy-email" aria-label="Copy email address">Copy</button></div><p class="copy-status" id="copy-status" role="status"></p></div>
+    <div class="contact-links"><a href="https://github.com/harshali-nikumbh" target="_blank" rel="noopener"><span>GitHub</span><span>✦</span></a><a href="https://linkedin.com/in/harshali-nikumbh" target="_blank" rel="noopener"><span>LinkedIn</span><span>✦</span></a><a href="assets/Harshali_Nikumbh_Resume.pdf" download><span>Download résumé</span><span>✦</span></a></div>
+  </div>
+</section>
+</main>
+<footer class="footer section-shell"><a class="logo" href="#home"><span class="logo-mark">hn<span>.</span></span></a><p>© <span id="copyright"></span> Harshali Nikumbh</p><a href="#home" class="back-top">Back to top</a></footer>
+<dialog id="projectDialog" class="project-dialog"><div class="dialog-inner"><button class="dialog-close" aria-label="Close project details">×</button><div id="dialogContent"></div></div></dialog>
+<script src="app.js" defer></script>
+</body></html>
